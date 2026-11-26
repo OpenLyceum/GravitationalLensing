@@ -5,6 +5,7 @@
  * when the sim gains sim-specific preferences. The empty shell still wraps content
  * in GravitationalLensingPanel so the shared panel toolkit stays reachable.
  */
+import { Bounds2 } from "scenerystack/dot";
 import { VBox } from "scenerystack/scenery";
 import type { Tandem } from "scenerystack/tandem";
 import { GRAVITATIONAL_LENSING_CHECKBOX_OPTIONS } from "../common/GravitationalLensingControlOptions.js";
@@ -38,6 +39,10 @@ export class GravitationalLensingPreferencesNode extends VBox {
       spacing: GRAVITATIONAL_LENSING_CHECKBOX_OPTIONS.spacing,
       children: [],
     });
+    // Keyboard focus highlights need finite bounds even when the Simulation tab has no controls.
+    if (content.children.length === 0) {
+      content.localBounds = Bounds2.rect(0, 0, 1, 1);
+    }
     // Transparent / borderless so the Preferences dialog stays visually empty.
     const panel = new GravitationalLensingPanel(content, {
       fill: "transparent",

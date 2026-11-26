@@ -58,7 +58,7 @@ export function sliderControl(
     shiftKeyboardStep: step / 5,
     constrainValue: (value) =>
       Math.max(range.min, Math.min(range.max, Number(toFixed(roundSymmetric(value / step) * step, digits)))),
-    ...(pause ? { startDrag: pause, startInput: pause } : {}),
+    ...(pause ? { startDrag: pause } : {}),
     tandem: Tandem.OPT_OUT,
   });
   const valueStringProperty = readout(valueProperty, digits, patternProperty);

@@ -18,7 +18,7 @@ const FLUX_DIVISIONS = 4;
 
 export class LightCurveNode extends Node {
   private readonly curveLink: Pick<ReturnType<typeof Multilink.multilink>, "dispose">;
-  private readonly markerLink: Pick<ReturnType<typeof Multilink.multilink>, "dispose">;
+  private readonly unlinkMarker: () => void;
 
   public constructor(model: MicrolensingModel) {
     const strings = StringManager.getInstance().getMicrolensingStrings();
@@ -98,6 +98,14 @@ export class LightCurveNode extends Node {
     });
 
     let transform = gridTransform;
+    const updateMarker = (day: number) => {
+      const flux = pointMagnification(
+        lensSeparation(day, model.impactProperty.value, model.einsteinDaysProperty.value),
+      );
+      marker.center = transform.modelToViewXY(day, flux);
+      markerGuide.shape = new Shape().moveTo(marker.x, plotBottom).lineTo(marker.x, marker.y);
+    };
+
     this.curveLink = Multilink.multilink([model.impactProperty, model.einsteinDaysProperty], (impact, einsteinDays) => {
       const peak = pointMagnification(impact);
       const rawTick = (peak - 1) / FLUX_DIVISIONS;
@@ -132,21 +140,17 @@ export class LightCurveNode extends Node {
       }
       curve.shape = graph;
       filledCurve.shape = area.lineTo(plotRight, plotBottom).close();
+      // A parameter change can rescale the axes. Position the marker using the new scale.
+      updateMarker(model.dayProperty.value);
     });
 
-    // Observe the controls too so the marker is transformed even when its flux stays constant.
-    this.markerLink = Multilink.multilink(
-      [model.dayProperty, model.magnificationProperty, model.impactProperty, model.einsteinDaysProperty],
-      (day, flux) => {
-        marker.center = transform.modelToViewXY(day, flux);
-        markerGuide.shape = new Shape().moveTo(marker.x, plotBottom).lineTo(marker.x, marker.y);
-      },
-    );
+    model.dayProperty.lazyLink(updateMarker);
+    this.unlinkMarker = () => model.dayProperty.unlink(updateMarker);
   }
 
   public override dispose(): void {
     this.curveLink.dispose();
-    this.markerLink.dispose();
+    this.unlinkMarker();
     super.dispose();
   }
 }

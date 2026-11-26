@@ -65,7 +65,7 @@ export class MicrolensingScreenView extends ScreenView {
       strings.timeScaleStringProperty,
       a11y.timeScaleStringProperty,
       1,
-      0,
+      1,
       strings.daysStringProperty,
       246,
     );
@@ -141,7 +141,7 @@ export class MicrolensingScreenView extends ScreenView {
       strings.timeStringProperty,
       a11y.timeStringProperty,
       1,
-      0,
+      1,
       strings.daysStringProperty,
       389,
       () => {
