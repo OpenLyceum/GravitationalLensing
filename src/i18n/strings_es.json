@@ -2,7 +2,7 @@
   "title": "Lenteo gravitacional",
   "screens": {
     "galaxy": "Lenteo galáctico",
-    "microlensing": "Microlensing"
+    "microlensing": "Microlente"
   },
   "a11y": {
     "galaxy": {

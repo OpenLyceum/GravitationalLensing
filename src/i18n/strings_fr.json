@@ -2,7 +2,7 @@
   "title": "Lentille gravitationnelle",
   "screens": {
     "galaxy": "Lentille galactique",
-    "microlensing": "Microlensing"
+    "microlensing": "Microlentille"
   },
   "a11y": {
     "galaxy": {
