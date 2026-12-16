@@ -11,3 +11,7 @@ This project is an OpenLyceum SceneryStack simulation. Follow the shared
 - `tests` uses the fleet Vitest happy-dom setup. Run `npm test`,
   `npm run check`, `npm run lint`, and `npm run build` before submitting changes.
 - `doc/model.md` describes the two approximations and their observable quantities.
+
+## Compliance carve-outs
+
+None.
