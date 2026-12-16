@@ -1,7 +1,7 @@
 {
   "title": "Gravitational Lensing",
   "screens": {
-    "galaxy": "Galaxy Lensing",
+    "galaxy": "Lentille galactique",
     "microlensing": "Microlensing"
   },
   "a11y": {
