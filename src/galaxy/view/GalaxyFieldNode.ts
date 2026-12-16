@@ -1,13 +1,15 @@
 /** Layered sky view, with one input target for mouse, touch, and keyboard. */
 import { Multilink } from "scenerystack/axon";
-import { Bounds2, Random, Vector2 } from "scenerystack/dot";
+import { Bounds2, Random, toFixed, Vector2 } from "scenerystack/dot";
 import { Shape } from "scenerystack/kite";
-import { ModelViewTransform2 } from "scenerystack/phetcommon";
+import { ModelViewTransform2, StringUtils } from "scenerystack/phetcommon";
 import { Circle, Node, Path, RichDragListener } from "scenerystack/scenery";
+import { Utterance } from "scenerystack/utterance-queue";
 import { workFrame } from "../../common/LensingViewElements.js";
 import Colors from "../../GravitationalLensingColors.js";
 import { GALAXY, LAYOUT, PANEL_CORNER_RADIUS } from "../../GravitationalLensingConstants.js";
 import { StringManager } from "../../i18n/StringManager.js";
+import { centerImagePattern } from "../model/GalaxyLens.js";
 import type { GalaxyLensingModel } from "../model/GalaxyLensingModel.js";
 import { GalaxyImageNode } from "./GalaxyImageNode.js";
 
@@ -81,12 +83,28 @@ export class GalaxyFieldNode extends Node {
     this.lens = lens;
     this.image = image;
     this.guides = guides;
+    const galaxyStrings = StringManager.getInstance().getGalaxyLensingStrings();
+    const lensMovedUtterance = new Utterance();
     const dragOptions = {
       positionProperty: model.lensPositionProperty,
       dragBoundsProperty: model.lensBoundsProperty,
       transform,
     };
     this.drag = new RichDragListener({
+      end: () => {
+        const offset = model.lensPositionProperty.value.magnitude;
+        const patternKey = centerImagePattern(offset, model.einsteinRadiusProperty.value);
+        const pattern = {
+          ring: galaxyStrings.ringStateStringProperty.value,
+          two: galaxyStrings.twoStateStringProperty.value,
+          one: galaxyStrings.oneStateStringProperty.value,
+        }[patternKey];
+        lensMovedUtterance.alert = StringUtils.fillIn(text.responses.lensMovedStringProperty.value, {
+          pattern,
+          offset: toFixed(offset, 2),
+        });
+        lens.addAccessibleContextResponse(lensMovedUtterance);
+      },
       dragListenerOptions: dragOptions,
       keyboardDragListenerOptions: { ...dragOptions, dragDelta: 8, shiftDragDelta: 2 },
     });

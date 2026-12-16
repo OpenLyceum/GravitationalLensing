@@ -47,7 +47,10 @@ export function sliderControl(
   digits: number,
   patternProperty: TReadOnlyProperty<string>,
   width: number,
-  pause?: () => void,
+  options?: {
+    readonly pause?: () => void;
+    readonly pdomCreateContextResponseAlert?: () => string | null;
+  },
 ): VBox {
   const track = new HSlider(valueProperty, range, {
     ...GRAVITATIONAL_LENSING_SLIDER_OPTIONS,
@@ -58,7 +61,10 @@ export function sliderControl(
     shiftKeyboardStep: step / 5,
     constrainValue: (value) =>
       Math.max(range.min, Math.min(range.max, Number(toFixed(roundSymmetric(value / step) * step, digits)))),
-    ...(pause ? { startDrag: pause } : {}),
+    ...(options?.pause ? { startDrag: options.pause } : {}),
+    ...(options?.pdomCreateContextResponseAlert
+      ? { pdomCreateContextResponseAlert: options.pdomCreateContextResponseAlert }
+      : {}),
     tandem: Tandem.OPT_OUT,
   });
   const valueStringProperty = readout(valueProperty, digits, patternProperty);

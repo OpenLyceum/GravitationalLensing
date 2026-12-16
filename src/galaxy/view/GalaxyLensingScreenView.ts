@@ -1,10 +1,12 @@
 /** Telescope view, alignment presets, and controls for the foreground galaxy. */
 import { DerivedProperty } from "scenerystack/axon";
-import { Range } from "scenerystack/dot";
+import { Range, toFixed } from "scenerystack/dot";
+import { StringUtils } from "scenerystack/phetcommon";
 import { HBox, Node, RichText, VBox } from "scenerystack/scenery";
 import { ResetAllButton } from "scenerystack/scenery-phet";
 import { ScreenView, type ScreenViewOptions } from "scenerystack/sim";
 import { Checkbox, RectangularPushButton } from "scenerystack/sun";
+import { Utterance } from "scenerystack/utterance-queue";
 import {
   FLAT_PANEL_PUSH_BUTTON_OPTIONS,
   FLAT_RESET_ALL_BUTTON_OPTIONS,
@@ -82,6 +84,9 @@ export class GalaxyLensingScreenView extends ScreenView {
       }),
     );
 
+    const a11y = stringManager.getGalaxyLensingA11yStrings();
+    const patternProperty = imagePatternProperty(model);
+    const presetUtterance = new Utterance();
     const presetLabels = {
       single: strings.singleStringProperty,
       double: strings.doubleStringProperty,
@@ -93,7 +98,14 @@ export class GalaxyLensingScreenView extends ScreenView {
         new RectangularPushButton({
           ...FLAT_PANEL_PUSH_BUTTON_OPTIONS,
           accessibleName: presetLabels[preset],
-          listener: () => model.selectPreset(preset),
+          listener: () => {
+            model.selectPreset(preset);
+            presetUtterance.alert = StringUtils.fillIn(a11y.responses.presetSelectedStringProperty.value, {
+              preset: presetLabels[preset].value,
+              pattern: patternProperty.value,
+            });
+            this.addAccessibleContextResponse(presetUtterance);
+          },
           minWidth: 116,
           yMargin: 7,
           content: label(presetLabels[preset], { fill: LIGHT_SURFACE_TEXT_FILL, maxWidth: 105 }),
@@ -116,10 +128,19 @@ export class GalaxyLensingScreenView extends ScreenView {
       2,
       strings.angularValueStringProperty,
       246,
+      {
+        pdomCreateContextResponseAlert: () =>
+          StringUtils.fillIn(a11y.responses.einsteinRadiusChangedStringProperty.value, {
+            radius: toFixed(model.einsteinRadiusProperty.value, 2),
+            pattern: patternProperty.value,
+          }),
+      },
     );
     const guides = new Checkbox(model.showGuidesProperty, label(strings.guideLabelStringProperty, { maxWidth: 235 }), {
       ...GRAVITATIONAL_LENSING_CHECKBOX_OPTIONS,
       accessibleName: strings.guideLabelStringProperty,
+      accessibleContextResponseChecked: a11y.responses.guidesShownStringProperty,
+      accessibleContextResponseUnchecked: a11y.responses.guidesHiddenStringProperty,
     });
     const offsetProperty = new DerivedProperty([model.lensPositionProperty], (position) => position.magnitude);
     const separation = new HBox({
@@ -139,7 +160,7 @@ export class GalaxyLensingScreenView extends ScreenView {
           radiusControl,
           guides,
           separation,
-          label(imagePatternProperty(model), {
+          label(patternProperty, {
             font: "bold 17px sans-serif",
             fill: Colors.accentColorProperty,
             maxWidth: 267,

@@ -14,7 +14,14 @@
       "lens": "Position de la galaxie au premier plan",
       "lensHelp": "Utilisez les flèches pour déplacer la galaxie. Maintenez Maj pour des pas plus petits.",
       "keyboardTitle": "Déplacer la galaxie",
-      "details": "{{pattern}}. Galaxie au premier plan par rapport à la galaxie d’arrière-plan : x {{x}}, y {{y}} secondes d’arc. Séparation {{offset}} secondes d’arc. Rayon d’Einstein {{radius}} secondes d’arc."
+      "details": "{{pattern}}. Galaxie au premier plan par rapport à la galaxie d’arrière-plan : x {{x}}, y {{y}} secondes d’arc. Séparation {{offset}} secondes d’arc. Rayon d’Einstein {{radius}} secondes d’arc.",
+      "responses": {
+        "presetSelected": "Alignement réglé sur {{preset}} : {{pattern}}.",
+        "lensMoved": "{{pattern}}. Séparation {{offset}} secondes d’arc.",
+        "einsteinRadiusChanged": "Rayon d’Einstein {{radius}} secondes d’arc : {{pattern}}.",
+        "guidesShown": "Repères d’alignement affichés.",
+        "guidesHidden": "Repères d’alignement masqués."
+      }
     },
     "microlensing": {
       "screenSummary": {
@@ -25,7 +32,11 @@
       "details": "Jour {{day}} par rapport au passage au plus près. Luminosité actuelle : {{current}} fois la luminosité sans lentille. Luminosité maximale : {{peak}} fois la luminosité sans lentille. Séparation minimale : {{impact}} rayons d’Einstein. Temps de traversée d’Einstein : {{duration}} jours.",
       "impact": "Séparation minimale en rayons d’Einstein",
       "timeScale": "Temps de traversée d’Einstein en jours",
-      "time": "Temps de l’événement en jours"
+      "time": "Temps de l’événement en jours",
+      "responses": {
+        "impactChanged": "Luminosité maximale : {{peak}} fois la luminosité sans lentille.",
+        "timeChanged": "Jour {{day}}, luminosité {{current}} fois la luminosité sans lentille."
+      }
     }
   },
   "preferences": {

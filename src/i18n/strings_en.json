@@ -14,7 +14,14 @@
       "lens": "Foreground galaxy position",
       "lensHelp": "Use the arrow keys to move the galaxy. Hold Shift for smaller steps.",
       "keyboardTitle": "Move the galaxy",
-      "details": "{{pattern}}. Foreground galaxy relative to the background galaxy: x {{x}}, y {{y}} arcseconds. Separation {{offset}} arcseconds. Einstein radius {{radius}} arcseconds."
+      "details": "{{pattern}}. Foreground galaxy relative to the background galaxy: x {{x}}, y {{y}} arcseconds. Separation {{offset}} arcseconds. Einstein radius {{radius}} arcseconds.",
+      "responses": {
+        "presetSelected": "Alignment set to {{preset}}: {{pattern}}.",
+        "lensMoved": "{{pattern}}. Separation {{offset}} arcseconds.",
+        "einsteinRadiusChanged": "Einstein radius {{radius}} arcseconds: {{pattern}}.",
+        "guidesShown": "Alignment guides shown.",
+        "guidesHidden": "Alignment guides hidden."
+      }
     },
     "microlensing": {
       "screenSummary": {
@@ -25,7 +32,11 @@
       "details": "Day {{day}} relative to closest approach. Current brightness {{current}} times unlensed brightness. Peak brightness {{peak}} times unlensed brightness. Minimum separation {{impact}} Einstein radii. Einstein crossing time {{duration}} days.",
       "impact": "Minimum separation in Einstein radii",
       "timeScale": "Einstein crossing time in days",
-      "time": "Event time in days"
+      "time": "Event time in days",
+      "responses": {
+        "impactChanged": "Peak brightness {{peak}} times unlensed brightness.",
+        "timeChanged": "Day {{day}}, brightness {{current}} times unlensed brightness."
+      }
     }
   },
   "preferences": {

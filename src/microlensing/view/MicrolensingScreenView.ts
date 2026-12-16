@@ -1,6 +1,7 @@
 /** Interactive light curve, sky diagram, and playback controls for the point lens. */
 import { DerivedProperty } from "scenerystack/axon";
-import { Range } from "scenerystack/dot";
+import { Range, toFixed } from "scenerystack/dot";
+import { StringUtils } from "scenerystack/phetcommon";
 import { HBox, Node, RichText, VBox } from "scenerystack/scenery";
 import { ResetAllButton, TimeControlNode } from "scenerystack/scenery-phet";
 import { ScreenView, type ScreenViewOptions } from "scenerystack/sim";
@@ -49,6 +50,7 @@ export class MicrolensingScreenView extends ScreenView {
     graph.left = left;
     graph.top = LAYOUT.workTop;
 
+    const peakFluxProperty = new DerivedProperty([model.impactProperty], pointMagnification);
     const impactControl = sliderControl(
       model.impactProperty,
       new Range(MICRO.minImpact, MICRO.maxImpact),
@@ -58,6 +60,12 @@ export class MicrolensingScreenView extends ScreenView {
       2,
       strings.thetaStringProperty,
       246,
+      {
+        pdomCreateContextResponseAlert: () =>
+          StringUtils.fillIn(a11y.responses.impactChangedStringProperty.value, {
+            peak: toFixed(peakFluxProperty.value, 2),
+          }),
+      },
     );
     const durationControl = sliderControl(
       model.einsteinDaysProperty,
@@ -69,7 +77,6 @@ export class MicrolensingScreenView extends ScreenView {
       strings.daysStringProperty,
       246,
     );
-    const peakFluxProperty = new DerivedProperty([model.impactProperty], pointMagnification);
     const stats = new VBox({
       align: "left",
       spacing: 6,
@@ -144,8 +151,15 @@ export class MicrolensingScreenView extends ScreenView {
       1,
       strings.daysStringProperty,
       389,
-      () => {
-        model.isPlayingProperty.value = false;
+      {
+        pause: () => {
+          model.isPlayingProperty.value = false;
+        },
+        pdomCreateContextResponseAlert: () =>
+          StringUtils.fillIn(a11y.responses.timeChangedStringProperty.value, {
+            day: toFixed(model.dayProperty.value, 1),
+            current: toFixed(model.magnificationProperty.value, 2),
+          }),
       },
     );
     this.addChild(
