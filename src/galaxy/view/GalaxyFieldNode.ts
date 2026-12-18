@@ -48,6 +48,7 @@ export class GalaxyFieldNode extends Node {
     const lens = new Node({
       tagName: "div",
       focusable: true,
+      focusHighlight: Shape.circle(0, 0, 34),
       accessibleName: text.lensStringProperty,
       accessibleHelpText: text.lensHelpStringProperty,
       cursor: "grab",
