@@ -4,44 +4,6 @@
     "galaxy": "Lentille galactique",
     "microlensing": "Microlentille"
   },
-  "a11y": {
-    "galaxy": {
-      "screenSummary": {
-        "playArea": "La vue au télescope montre la galaxie au premier plan et les images déformées d’une galaxie d’arrière-plan fixe.",
-        "controlArea": "Modifiez l’alignement, réglez le rayon d’Einstein ou affichez les repères.",
-        "interactionHint": "Choisissez le préréglage Anneau, puis décalez la galaxie au premier plan pour voir comment l’image change."
-      },
-      "lens": "Position de la galaxie au premier plan",
-      "lensHelp": "Utilisez les flèches pour déplacer la galaxie. Maintenez Maj pour des pas plus petits.",
-      "keyboardTitle": "Déplacer la galaxie",
-      "details": "{{pattern}}. Galaxie au premier plan par rapport à la galaxie d’arrière-plan : x {{x}}, y {{y}} secondes d’arc. Séparation {{offset}} secondes d’arc. Rayon d’Einstein {{radius}} secondes d’arc.",
-      "responses": {
-        "presetSelected": "Alignement réglé sur {{preset}} : {{pattern}}.",
-        "lensMoved": "{{pattern}}. Séparation {{offset}} secondes d’arc.",
-        "einsteinRadiusChanged": "Rayon d’Einstein {{radius}} secondes d’arc : {{pattern}}.",
-        "guidesShown": "Repères d’alignement affichés.",
-        "guidesHidden": "Repères d’alignement masqués."
-      }
-    },
-    "microlensing": {
-      "screenSummary": {
-        "playArea": "La courbe donne la luminosité combinée des images non résolues. Un diagramme montre les positions relatives des étoiles.",
-        "controlArea": "Lancez l’événement ou parcourez-le. Modifiez la séparation minimale ou le temps pour parcourir un rayon d’Einstein.",
-        "interactionHint": "Diminuez la séparation minimale et comparez les luminosités maximales."
-      },
-      "details": "Jour {{day}} par rapport au passage au plus près. Luminosité actuelle : {{current}} fois la luminosité sans lentille. Luminosité maximale : {{peak}} fois la luminosité sans lentille. Séparation minimale : {{impact}} rayons d’Einstein. Temps de traversée d’Einstein : {{duration}} jours.",
-      "impact": "Séparation minimale en rayons d’Einstein",
-      "timeScale": "Temps de traversée d’Einstein en jours",
-      "time": "Temps de l’événement en jours",
-      "responses": {
-        "impactChanged": "Luminosité maximale : {{peak}} fois la luminosité sans lentille.",
-        "timeChanged": "Jour {{day}}, luminosité {{current}} fois la luminosité sans lentille."
-      }
-    }
-  },
-  "preferences": {
-    "title": "Simulation"
-  },
   "galaxy": {
     "subtitle": "Déplacez la galaxie au premier plan et observez la déformation d’une galaxie d’arrière-plan.",
     "sky": "Vue au télescope",
@@ -82,5 +44,43 @@
     "current": "Luminosité actuelle",
     "peakFlux": "Luminosité maximale",
     "hint": "Les deux images de l’étoile se confondent en un point. Leur lumière combinée rend l’étoile plus brillante."
+  },
+  "a11y": {
+    "galaxy": {
+      "screenSummary": {
+        "playArea": "La vue au télescope montre la galaxie au premier plan et les images déformées d’une galaxie d’arrière-plan fixe.",
+        "controlArea": "Modifiez l’alignement, réglez le rayon d’Einstein ou affichez les repères.",
+        "interactionHint": "Choisissez le préréglage Anneau, puis décalez la galaxie au premier plan pour voir comment l’image change."
+      },
+      "lens": "Position de la galaxie au premier plan",
+      "lensHelp": "Utilisez les flèches pour déplacer la galaxie. Maintenez Maj pour des pas plus petits.",
+      "keyboardTitle": "Déplacer la galaxie",
+      "details": "{{pattern}}. Galaxie au premier plan par rapport à la galaxie d’arrière-plan : x {{x}}, y {{y}} secondes d’arc. Séparation {{offset}} secondes d’arc. Rayon d’Einstein {{radius}} secondes d’arc.",
+      "responses": {
+        "presetSelected": "Alignement réglé sur {{preset}} : {{pattern}}.",
+        "lensMoved": "{{pattern}}. Séparation {{offset}} secondes d’arc.",
+        "einsteinRadiusChanged": "Rayon d’Einstein {{radius}} secondes d’arc : {{pattern}}.",
+        "guidesShown": "Repères d’alignement affichés.",
+        "guidesHidden": "Repères d’alignement masqués."
+      }
+    },
+    "microlensing": {
+      "screenSummary": {
+        "playArea": "La courbe donne la luminosité combinée des images non résolues. Un diagramme montre les positions relatives des étoiles.",
+        "controlArea": "Lancez l’événement ou parcourez-le. Modifiez la séparation minimale ou le temps pour parcourir un rayon d’Einstein.",
+        "interactionHint": "Diminuez la séparation minimale et comparez les luminosités maximales."
+      },
+      "details": "Jour {{day}} par rapport au passage au plus près. Luminosité actuelle : {{current}} fois la luminosité sans lentille. Luminosité maximale : {{peak}} fois la luminosité sans lentille. Séparation minimale : {{impact}} rayons d’Einstein. Temps de traversée d’Einstein : {{duration}} jours.",
+      "impact": "Séparation minimale en rayons d’Einstein",
+      "timeScale": "Temps de traversée d’Einstein en jours",
+      "time": "Temps de l’événement en jours",
+      "responses": {
+        "impactChanged": "Luminosité maximale : {{peak}} fois la luminosité sans lentille.",
+        "timeChanged": "Jour {{day}}, luminosité {{current}} fois la luminosité sans lentille."
+      }
+    }
+  },
+  "preferences": {
+    "title": "Simulation"
   }
 }
