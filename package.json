@@ -14,6 +14,7 @@
     "gravitational-lensing",
     "microlensing"
   ],
+  "homepage": "https://openlyceum.github.io/GravitationalLensing",
   "repository": {
     "type": "git",
     "url": "https://github.com/OpenLyceum/GravitationalLensing.git"
