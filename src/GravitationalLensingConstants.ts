@@ -24,6 +24,10 @@ export const GALAXY = {
   },
 } as const;
 
+/** The Galaxy screen's alignment presets, by name. */
+export type GalaxyPreset = keyof typeof GALAXY.presets;
+export const GALAXY_PRESET_NAMES = Object.keys(GALAXY.presets) as GalaxyPreset[];
+
 export const MICRO = {
   // Time in days; angular distances in units of the Einstein radius.
   halfWindowDays: 60,

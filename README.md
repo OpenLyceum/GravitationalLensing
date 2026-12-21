@@ -6,6 +6,7 @@
 
 - **Galaxy Lensing** — Drag the foreground galaxy or use the alignment presets to explore one image,
   two images, distorted arcs, and a full Einstein ring. Adjust the Einstein radius and show alignment guides.
+  Share a link such as `?galaxyPreset=ring` to open the screen on a chosen alignment.
 - **Microlensing** — Play, step, or scrub a stellar flyby. Change the minimum separation and Einstein crossing
   time and compare the relative brightness and peak.
 - Keyboard controls, screen-reader summaries, projector mode, and English, French, and Spanish interfaces.

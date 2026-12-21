@@ -2,7 +2,7 @@
 import { BooleanProperty, NumberProperty, Property } from "scenerystack/axon";
 import { Bounds2, Range, Vector2, Vector2Property } from "scenerystack/dot";
 import type { TModel } from "scenerystack/joist";
-import { GALAXY } from "../../GravitationalLensingConstants.js";
+import { GALAXY, type GalaxyPreset } from "../../GravitationalLensingConstants.js";
 
 export class GalaxyLensingModel implements TModel {
   public readonly lensPositionProperty = new Vector2Property(
@@ -16,8 +16,16 @@ export class GalaxyLensingModel implements TModel {
   });
   public readonly showGuidesProperty = new BooleanProperty(false);
 
+  /**
+   * @param initialPreset - the alignment the screen starts on and Reset All returns to
+   */
+  public constructor(initialPreset: GalaxyPreset = "double") {
+    this.selectPreset(initialPreset);
+    this.lensPositionProperty.setInitialValue(this.lensPositionProperty.value);
+  }
+
   /** Set the relative alignment while preserving the selected Einstein radius. */
-  public selectPreset(preset: keyof typeof GALAXY.presets): void {
+  public selectPreset(preset: GalaxyPreset): void {
     const { x, y } = GALAXY.presets[preset];
     const scale = preset === "double" ? this.einsteinRadiusProperty.value / GALAXY.initialEinsteinRadius : 1;
     this.lensPositionProperty.value = new Vector2(x * scale, y * scale);

@@ -1,9 +1,10 @@
 import { describe, expect, it } from "vitest";
-import { MICRO } from "../src/GravitationalLensingConstants.js";
+import { GALAXY, MICRO } from "../src/GravitationalLensingConstants.js";
 import { centerImagePattern, sourcePlaneScale } from "../src/galaxy/model/GalaxyLens.js";
 import { GalaxyLensingModel } from "../src/galaxy/model/GalaxyLensingModel.js";
 import { MicrolensingModel } from "../src/microlensing/model/MicrolensingModel.js";
 import { lensSeparation, pointMagnification } from "../src/microlensing/model/PointLens.js";
+import gravitationalLensingQueryParameters from "../src/preferences/gravitationalLensingQueryParameters.js";
 
 describe("spherical galaxy lens", () => {
   it("maps the Einstein radius to the aligned source and reverses the inner image", () => {
@@ -24,6 +25,20 @@ describe("spherical galaxy lens", () => {
       model.selectPreset("ring");
       expect(centerImagePattern(model.lensPositionProperty.value.magnitude, radius)).toBe("ring");
     }
+    model.dispose();
+  });
+
+  it("starts on the ?galaxyPreset alignment and resets back to it", () => {
+    expect(gravitationalLensingQueryParameters.galaxyPreset).toBe("double");
+    expect(new GalaxyLensingModel().lensPositionProperty.value).toEqual(
+      expect.objectContaining({ x: GALAXY.presets.double.x, y: GALAXY.presets.double.y }),
+    );
+
+    const model = new GalaxyLensingModel("ring");
+    expect(model.lensPositionProperty.value.magnitude).toBe(0);
+    model.selectPreset("single");
+    model.reset();
+    expect(model.lensPositionProperty.value.magnitude).toBe(0);
     model.dispose();
   });
 });

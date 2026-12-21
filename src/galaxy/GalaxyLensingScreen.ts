@@ -15,6 +15,8 @@ import { Screen } from "scenerystack/sim";
 import type { Tandem } from "scenerystack/tandem";
 import { createGalaxyLensingIcon } from "../common/GravitationalLensingScreenIcons.js";
 import GravitationalLensingColors from "../GravitationalLensingColors.js";
+import { GALAXY_PRESET_NAMES } from "../GravitationalLensingConstants.js";
+import gravitationalLensingQueryParameters from "../preferences/gravitationalLensingQueryParameters.js";
 import { GalaxyLensingModel } from "./model/GalaxyLensingModel.js";
 import { GalaxyLensingKeyboardHelpContent } from "./view/GalaxyLensingKeyboardHelpContent.js";
 import { GalaxyLensingScreenView } from "./view/GalaxyLensingScreenView.js";
@@ -26,7 +28,10 @@ export class GalaxyLensingScreen extends Screen<GalaxyLensingModel, GalaxyLensin
   public constructor(options: GalaxyLensingScreenOptions) {
     super(
       // Model factory — called once when the screen is first shown
-      () => new GalaxyLensingModel(),
+      () =>
+        new GalaxyLensingModel(
+          GALAXY_PRESET_NAMES.find((name) => name === gravitationalLensingQueryParameters.galaxyPreset) ?? "double",
+        ),
       // View factory — receives the model instance
       (model) =>
         new GalaxyLensingScreenView(model, {

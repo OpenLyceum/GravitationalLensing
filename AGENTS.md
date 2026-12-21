@@ -8,6 +8,9 @@ This project is an OpenLyceum SceneryStack simulation. Follow the shared
 - `src/microlensing/model` implements unresolved point-lens magnification and playback.
   Time is measured in days and separation in Einstein radii.
 - `src/GravitationalLensingConstants.ts` defines model ranges, starter alignments, and layout dimensions.
+- `?galaxyPreset=single|double|arcs|ring` (`src/preferences/gravitationalLensingQueryParameters.ts`) picks the
+  Galaxy screen's starting alignment, and Reset All returns to it. It is startup-only, so the Simulation
+  preferences tab stays empty.
 - `tests` uses the fleet Vitest happy-dom setup. Run `npm test`,
   `npm run check`, `npm run lint`, and `npm run build` before submitting changes.
 - `doc/model.md` describes the two approximations and their observable quantities.

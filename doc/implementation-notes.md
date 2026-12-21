@@ -27,8 +27,19 @@ tests call directly; the models only hold Properties.
   `isPlayingProperty` and a derived `magnificationProperty`. `step(dt)` advances
   `dt × playbackDaysPerSecond` days; `advanceDays()` clamps at +60 and stops playback, and
   setting `isPlayingProperty` true at +60 rewinds to −60.
-- `src/preferences/` is the empty template scaffold: no query parameters, no Simulation-tab
-  controls.
+- `src/preferences/` declares one startup-only query parameter and has no Simulation-tab
+  controls (see below).
+
+## Query parameters
+
+| Parameter | Type | Default | Effect |
+|---|---|---|---|
+| `galaxyPreset` | `single` \| `double` \| `arcs` \| `ring` | `double` | Galaxy screen starts on that alignment preset; Reset All returns to it. |
+
+It is startup-only, because the preset buttons already switch alignment live. `GalaxyLensingScreen`
+matches the value against `GALAXY_PRESET_NAMES` and passes it to the `GalaxyLensingModel`
+constructor. The constructor calls `selectPreset()` and then makes the resulting position the
+initial value of `lensPositionProperty`. An unknown value warns and falls back to `double`.
 
 ## Key design decisions
 
@@ -71,7 +82,8 @@ tests call directly; the models only hold Properties.
 ## Testing
 
 - `tests/LensModels.test.ts`: SIS mapping at, inside and outside `θE` (including the reversed
-  inner image); presets keep their image pattern at both ends of the `θE` range; point-lens peak
+  inner image); presets keep their image pattern at both ends of the `θE` range; the
+  `galaxyPreset` start-up alignment and Reset All back to it; point-lens peak
   value, symmetry and baseline; playback stop at +60, rewind on replay, and reset.
 - `tests/browser/microlensing.spec.ts` (Playwright): `?ea` start-up; Shift+Arrow gives
   0.2-day steps on both time sliders; scrubbing the time slider pauses playback; keyboard
