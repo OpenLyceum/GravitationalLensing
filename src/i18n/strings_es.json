@@ -35,6 +35,7 @@
     "trajectory": "Movimiento relativo en el cielo",
     "source": "Estrella de fondo",
     "lens": "Estrella lente",
+    "einsteinRadius": "Radio de Einstein",
     "impact": "Separación mínima",
     "timeScale": "Tiempo de cruce de Einstein",
     "time": "Tiempo del evento",
@@ -55,6 +56,7 @@
       "lens": "Posición de la galaxia del primer plano",
       "lensHelp": "Usa las flechas para mover la galaxia. Mantén Mayús para dar pasos más pequeños.",
       "keyboardTitle": "Mover la galaxia",
+      "arcseconds": "{{value}} segundos de arco",
       "details": "{{pattern}}. Galaxia del primer plano respecto a la galaxia de fondo: x {{x}}, y {{y}} segundos de arco. Separación {{offset}} segundos de arco. Radio de Einstein {{radius}} segundos de arco.",
       "responses": {
         "presetSelected": "Alineación ajustada a {{preset}}: {{pattern}}.",
@@ -76,6 +78,8 @@
       "time": "Tiempo del evento en días",
       "responses": {
         "impactChanged": "Brillo máximo: {{peak}} veces el brillo sin lente.",
+        "eventLengthened": "El evento dura más. El brillo máximo no cambia: {{peak}} veces el brillo sin lente.",
+        "eventShortened": "El evento es más corto. El brillo máximo no cambia: {{peak}} veces el brillo sin lente.",
         "timeChanged": "Día {{day}}, brillo {{current}} veces el brillo sin lente."
       }
     }

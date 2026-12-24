@@ -3,7 +3,7 @@ import { Multilink } from "scenerystack/axon";
 import { Bounds2, toFixed } from "scenerystack/dot";
 import { Shape } from "scenerystack/kite";
 import { ModelViewTransform2 } from "scenerystack/phetcommon";
-import { Circle, HBox, Node, Path } from "scenerystack/scenery";
+import { AlignBox, Circle, HBox, Node, Path } from "scenerystack/scenery";
 import { label, legend, workFrame } from "../../common/LensingViewElements.js";
 import Colors from "../../GravitationalLensingColors.js";
 import { LAYOUT, MICRO } from "../../GravitationalLensingConstants.js";
@@ -15,6 +15,7 @@ const PLOT_BOUNDS = new Bounds2(64, 74, LAYOUT.workWidth - 25, LAYOUT.workHeight
 const SAMPLES = 480;
 const TIME_INTERVAL = 15;
 const FLUX_DIVISIONS = 4;
+const FLUX_STEPS = [0.05, 0.1, 0.25, 0.5, 1, 2, 3];
 
 export class LightCurveNode extends Node {
   private readonly curveLink: Pick<ReturnType<typeof Multilink.multilink>, "dispose">;
@@ -84,16 +85,22 @@ export class LightCurveNode extends Node {
         baseline,
         markerGuide,
         marker,
-        label(strings.timeAxisStringProperty, { centerX: PLOT_BOUNDS.centerX, top: plotBottom + 28 }),
-        new HBox({
-          spacing: 16,
-          right: plotRight,
-          top: 15,
-          children: [
-            legend(strings.peakStringProperty, Colors.peakColorProperty),
-            legend(strings.baselineStringProperty, Colors.mutedTextColorProperty),
-          ],
+        // Align boxes keep these in place when a new language changes their widths.
+        new AlignBox(label(strings.timeAxisStringProperty), {
+          alignBounds: new Bounds2(plotLeft, plotBottom + 28, plotRight, LAYOUT.workHeight),
+          xAlign: "center",
+          yAlign: "top",
         }),
+        new AlignBox(
+          new HBox({
+            spacing: 16,
+            children: [
+              legend(strings.peakStringProperty, Colors.peakColorProperty),
+              legend(strings.baselineStringProperty, Colors.mutedTextColorProperty),
+            ],
+          }),
+          { alignBounds: new Bounds2(plotLeft, 15, plotRight, plotTop), xAlign: "right", yAlign: "top" },
+        ),
       ],
     });
 
@@ -109,7 +116,7 @@ export class LightCurveNode extends Node {
     this.curveLink = Multilink.multilink([model.impactProperty, model.einsteinDaysProperty], (impact, einsteinDays) => {
       const peak = pointMagnification(impact);
       const rawTick = (peak - 1) / FLUX_DIVISIONS;
-      const step = [0.25, 0.5, 1, 2, 3].find((size) => size > rawTick) ?? 3;
+      const step = FLUX_STEPS.find((size) => size > rawTick) ?? 3;
       transform = ModelViewTransform2.createRectangleInvertedYMapping(
         new Bounds2(-MICRO.halfWindowDays, 1, MICRO.halfWindowDays, 1 + FLUX_DIVISIONS * step),
         PLOT_BOUNDS,
@@ -126,8 +133,12 @@ export class LightCurveNode extends Node {
       horizontalGrid.shape = grid;
       const graph = new Shape();
       const area = new Shape().moveTo(plotLeft, plotBottom);
+      // The peak is about impact * einsteinDays wide. Equal steps in asinh(day / peakWidth) concentrate the
+      // samples there, so the drawn peak stays sharp for short, close events.
+      const peakWidth = impact * einsteinDays;
+      const sampleLimit = Math.asinh(MICRO.halfWindowDays / peakWidth);
       for (let sample = 0; sample <= SAMPLES; sample++) {
-        const day = -MICRO.halfWindowDays + (2 * MICRO.halfWindowDays * sample) / SAMPLES;
+        const day = peakWidth * Math.sinh(sampleLimit * ((2 * sample) / SAMPLES - 1));
         const flux = pointMagnification(lensSeparation(day, impact, einsteinDays));
         const x = transform.modelToViewX(day);
         const y = transform.modelToViewY(flux);

@@ -35,6 +35,7 @@
     "trajectory": "Mouvement relatif sur le ciel",
     "source": "Étoile d’arrière-plan",
     "lens": "Étoile-lentille",
+    "einsteinRadius": "Rayon d’Einstein",
     "impact": "Séparation minimale",
     "timeScale": "Temps de traversée d’Einstein",
     "time": "Temps de l’événement",
@@ -55,6 +56,7 @@
       "lens": "Position de la galaxie au premier plan",
       "lensHelp": "Utilisez les flèches pour déplacer la galaxie. Maintenez Maj pour des pas plus petits.",
       "keyboardTitle": "Déplacer la galaxie",
+      "arcseconds": "{{value}} secondes d’arc",
       "details": "{{pattern}}. Galaxie au premier plan par rapport à la galaxie d’arrière-plan : x {{x}}, y {{y}} secondes d’arc. Séparation {{offset}} secondes d’arc. Rayon d’Einstein {{radius}} secondes d’arc.",
       "responses": {
         "presetSelected": "Alignement réglé sur {{preset}} : {{pattern}}.",
@@ -76,6 +78,8 @@
       "time": "Temps de l’événement en jours",
       "responses": {
         "impactChanged": "Luminosité maximale : {{peak}} fois la luminosité sans lentille.",
+        "eventLengthened": "L’événement dure plus longtemps. Luminosité maximale inchangée : {{peak}} fois la luminosité sans lentille.",
+        "eventShortened": "L’événement est plus court. Luminosité maximale inchangée : {{peak}} fois la luminosité sans lentille.",
         "timeChanged": "Jour {{day}}, luminosité {{current}} fois la luminosité sans lentille."
       }
     }

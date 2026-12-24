@@ -37,7 +37,9 @@ The source has finite size, so different parts of it cross the `β = θE` bounda
 lens positions; that is what produces arcs of visible thickness. The readouts and announcements
 describe the multiplicity of the source centre only.
 
-The optional guides show the unlensed source (a dashed circle of the source radius at the origin)
+A drag that ends within 0.02″ of the source centre snaps onto it, so that a ring can be reached by hand.
+
+The optional guides show the unlensed source (a dotted circle of the source radius at the origin)
 and the tangential critical curve (a dashed circle of radius `θE` around the lens). The amber lens
 glow is decoration; it does not dim or add to the lensed light.
 
@@ -72,11 +74,12 @@ $$A(u) = \frac{u^2 + 2}{u\sqrt{u^2 + 4}},$$
 
 which the light curve plots as "Relative brightness" against `t` (baseline 1). "Peak
 brightness", `A(u₀)`, is shown beside the current value. Smaller `u₀` raises the peak; larger `tE` broadens the curve at fixed `u₀`. The
-sky diagram shows the source's straight track past the lens in Einstein-radius units.
+sky diagram shows the source's straight track past the lens in Einstein-radius units, with a dashed
+circle of one Einstein radius around the lens as its scale.
 
 | Quantity | Symbol | Units | Range / default |
 |---|---|---|---|
-| Impact parameter ("Minimum separation") | `u₀` | `θE` | 0.1 – 1.5 (default 0.28; slider step 0.02) |
+| Impact parameter ("Minimum separation") | `u₀` | `θE` | 0.1 – 1.5 (default 0.28; slider step 0.02, fine step 0.01) |
 | Einstein crossing time | `tE` | days | 5 – 30 (default 16; slider step 1) |
 | Event time | `t` | days | −60 to +60 (initial −32) |
 

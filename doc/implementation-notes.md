@@ -57,9 +57,14 @@ initial value of `lensPositionProperty`. An unknown value warns and falls back t
   `A(u₀)` and rebuilds its transform, then repositions the marker inside the same listener (as
   well as on `dayProperty` changes). Keeping both in one listener means a shuffled listener order
   can never leave the marker on the old scale.
+- **Light-curve samples follow the peak width.** `LightCurveNode` spaces its samples evenly in
+  `asinh(t / (u₀ tE))`, so short, close events keep a sharp peak that the marker stays on.
+- **Alignment snap.** `GalaxyLensingModel.snapToAlignment()` runs when a lens drag ends. Its distance
+  (0.02″) is less than one Shift+arrow step (0.022″), so the keyboard can leave the centre again.
 - **Slider snapping vs keyboard steps.** `sliderControl` snaps pointer drags to the step through
   `constrainValue`, while the keyboard uses `keyboardStep = step` and
-  `shiftKeyboardStep = step / 5` (0.2 days on the time sliders). The time-axis readouts show one
+  `shiftKeyboardStep = step / 5` (0.2 days on the time sliders), but never less than one digit of the
+  readout (0.01 for the impact slider). The time-axis readouts show one
   decimal so the fine keyboard step is visible and appears in `aria-valuenow`.
 - **Sky diagram keeps equal sky scales.** `StarTrajectoryNode` sets both axes from the horizontal
   range `max(2.6, 60 / tE)` Einstein radii, so the track geometry is not distorted.
@@ -70,10 +75,12 @@ initial value of `lensPositionProperty`. An unknown value warns and falls back t
 ## Accessibility
 
 - The lens is one focusable node with a `RichDragListener` sharing the sky's
-  `ModelViewTransform2` across mouse, touch and keyboard (keyboard drag 8 px, Shift 2 px). On drag
-  end it announces the centre-image pattern and the separation.
+  `ModelViewTransform2` across mouse, touch and keyboard (keyboard drag 8 px, Shift 2 px). It uses
+  `AccessibleDraggableOptions`, so screen readers pass the arrow keys through. On drag end
+  it announces the centre-image pattern and the separation.
 - Preset buttons, the Einstein-radius slider and the impact slider announce the resulting image
-  pattern or peak magnification; the event-time slider announces the day and current
+  pattern or peak magnification; the crossing-time slider announces a longer
+  or shorter event with the same peak; the event-time slider announces the day and current
   magnification.
 - Each screen has a live `*ScreenSummaryContent`, a `*KeyboardHelpContent`, and an explicit
   `pdomOrder` with Reset All last (Galaxy: lens, presets, radius, guides; Microlensing: time
@@ -89,5 +96,9 @@ initial value of `lensPositionProperty`. An unknown value warns and falls back t
   0.2-day steps on both time sliders; scrubbing the time slider pauses playback; keyboard
   navigation into the empty Simulation preferences tab; and under
   `?listenerOrder=random(271828)` the marker stays on the rescaled curve as `u₀` changes.
+  It also checks the drawn curve against the exact magnification, the crossing-time announcement
+  and label positions after a language change.
+- `tests/browser/galaxy.spec.ts` (Playwright): mouse and keyboard alignment, Reset All during a
+  drag, the lens role, and slider value text and hint position after a language change.
 - `tests/memory-leak.test.ts` covers both models and the four custom nodes (`GalaxyFieldNode`,
   `GalaxyImageNode`, `LightCurveNode`, `StarTrajectoryNode`).

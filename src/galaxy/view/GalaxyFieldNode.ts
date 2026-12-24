@@ -4,8 +4,9 @@ import { Bounds2, Random, toFixed, Vector2 } from "scenerystack/dot";
 import { Shape } from "scenerystack/kite";
 import { ModelViewTransform2, StringUtils } from "scenerystack/phetcommon";
 import { Circle, Node, Path, RichDragListener } from "scenerystack/scenery";
+import { AccessibleDraggableOptions } from "scenerystack/scenery-phet";
 import { Utterance } from "scenerystack/utterance-queue";
-import { workFrame } from "../../common/LensingViewElements.js";
+import { EINSTEIN_RADIUS_LINE, UNLENSED_SOURCE_LINE, workFrame } from "../../common/LensingViewElements.js";
 import Colors from "../../GravitationalLensingColors.js";
 import { GALAXY, LAYOUT, PANEL_CORNER_RADIUS } from "../../GravitationalLensingConstants.js";
 import { StringManager } from "../../i18n/StringManager.js";
@@ -46,8 +47,7 @@ export class GalaxyFieldNode extends Node {
 
     const text = StringManager.getInstance().getGalaxyLensingA11yStrings();
     const lens = new Node({
-      tagName: "div",
-      focusable: true,
+      ...AccessibleDraggableOptions,
       focusHighlight: Shape.circle(0, 0, 34),
       accessibleName: text.lensStringProperty,
       accessibleHelpText: text.lensHelpStringProperty,
@@ -57,17 +57,14 @@ export class GalaxyFieldNode extends Node {
         new Path(Shape.ellipse(0, 0, 22, 13.5, -0.42), { fill: Colors.lensColorProperty, opacity: 0.3 }),
         new Path(Shape.ellipse(0, 0, 16, 8.5, -0.42), { fill: Colors.lensColorProperty, opacity: 0.65 }),
         new Path(Shape.ellipse(0, 0, 8, 5, -0.42), { fill: Colors.lensCenterColorProperty }),
-        new Circle(28, { stroke: Colors.lensColorProperty, lineWidth: 1.35, lineDash: [4, 6] }),
       ],
     });
     lens.touchArea = Shape.circle(0, 0, 42);
     lens.mouseArea = Shape.circle(0, 0, 31);
-    const criticalCurve = new Circle(1, { stroke: Colors.lensColorProperty, lineWidth: 1.5, lineDash: [6, 7] });
+    const criticalCurve = new Circle(1, EINSTEIN_RADIUS_LINE);
     const source = new Circle(transform.modelToViewDeltaX(GALAXY.sourceRadius), {
+      ...UNLENSED_SOURCE_LINE,
       translation: fieldCenter,
-      stroke: Colors.imageColorProperty,
-      lineDash: [2, 4],
-      lineWidth: 2,
     });
     const guides = new Node({
       children: [criticalCurve, source],
@@ -93,6 +90,7 @@ export class GalaxyFieldNode extends Node {
     };
     this.drag = new RichDragListener({
       end: () => {
+        model.snapToAlignment();
         const offset = model.lensPositionProperty.value.magnitude;
         const patternKey = centerImagePattern(offset, model.einsteinRadiusProperty.value);
         const pattern = {

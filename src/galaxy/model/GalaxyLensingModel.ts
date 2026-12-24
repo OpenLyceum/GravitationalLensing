@@ -31,6 +31,13 @@ export class GalaxyLensingModel implements TModel {
     this.lensPositionProperty.value = new Vector2(x * scale, y * scale);
   }
 
+  /** Align the two centers exactly when they are too close for a pointer or keyboard step to do better. */
+  public snapToAlignment(): void {
+    if (this.lensPositionProperty.value.magnitude < GALAXY.alignmentSnapDistance) {
+      this.lensPositionProperty.value = Vector2.ZERO;
+    }
+  }
+
   public reset(): void {
     this.lensPositionProperty.reset();
     this.einsteinRadiusProperty.reset();

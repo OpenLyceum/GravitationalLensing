@@ -13,6 +13,9 @@ export const GALAXY = {
   lensLimitX: 1.93,
   lensLimitY: 1.25,
   sourceRadius: 0.31,
+  // A drag that ends this close to the source center snaps onto it. Smaller than one fine keyboard
+  // step (2 px, about 0.022), so the keyboard can always leave the center again.
+  alignmentSnapDistance: 0.02,
   minEinsteinRadius: 0.55,
   maxEinsteinRadius: 1.45,
   initialEinsteinRadius: 1.15,

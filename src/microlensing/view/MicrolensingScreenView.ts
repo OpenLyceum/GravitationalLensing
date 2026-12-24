@@ -11,7 +11,15 @@ import {
   FLAT_RESET_ALL_BUTTON_OPTIONS,
 } from "../../common/GravitationalLensingButtonOptions.js";
 import { GravitationalLensingPanel } from "../../common/GravitationalLensingPanel.js";
-import { label, legend, readout, sidebarOptions, sliderControl } from "../../common/LensingViewElements.js";
+import {
+  EINSTEIN_RADIUS_LINE,
+  label,
+  legend,
+  lineLegend,
+  readout,
+  sidebarOptions,
+  sliderControl,
+} from "../../common/LensingViewElements.js";
 import Colors from "../../GravitationalLensingColors.js";
 import { LAYOUT, MICRO, SCREEN_VIEW_MARGIN } from "../../GravitationalLensingConstants.js";
 import { StringManager } from "../../i18n/StringManager.js";
@@ -76,6 +84,18 @@ export class MicrolensingScreenView extends ScreenView {
       1,
       strings.daysStringProperty,
       246,
+      {
+        pdomCreateContextResponseAlert: (_mappedValue, einsteinDays, einsteinDaysOnStart) => {
+          if (einsteinDays === einsteinDaysOnStart) {
+            return null;
+          }
+          const patternProperty =
+            einsteinDays > einsteinDaysOnStart
+              ? a11y.responses.eventLengthenedStringProperty
+              : a11y.responses.eventShortenedStringProperty;
+          return StringUtils.fillIn(patternProperty.value, { peak: toFixed(peakFluxProperty.value, 2) });
+        },
+      },
     );
     const stats = new VBox({
       align: "left",
@@ -111,11 +131,18 @@ export class MicrolensingScreenView extends ScreenView {
           children: [
             label(strings.trajectoryStringProperty, { font: "bold 18px sans-serif", maxWidth: 268 }),
             new StarTrajectoryNode(model),
-            new HBox({
-              spacing: 11,
+            new VBox({
+              align: "left",
+              spacing: 4,
               children: [
-                legend(strings.sourceStringProperty, Colors.imageColorProperty),
-                legend(strings.lensStringProperty, Colors.lensColorProperty),
+                new HBox({
+                  spacing: 11,
+                  children: [
+                    legend(strings.sourceStringProperty, Colors.imageColorProperty),
+                    legend(strings.lensStringProperty, Colors.lensColorProperty),
+                  ],
+                }),
+                lineLegend(strings.einsteinRadiusStringProperty, EINSTEIN_RADIUS_LINE),
               ],
             }),
             impactControl,
@@ -179,7 +206,10 @@ export class MicrolensingScreenView extends ScreenView {
 
     const reset = new ResetAllButton({
       ...FLAT_RESET_ALL_BUTTON_OPTIONS,
-      listener: () => model.reset(),
+      listener: () => {
+        this.interruptSubtreeInput();
+        model.reset();
+      },
       right: this.layoutBounds.maxX - SCREEN_VIEW_MARGIN,
       bottom: this.layoutBounds.maxY - SCREEN_VIEW_MARGIN,
     });

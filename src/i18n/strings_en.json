@@ -35,6 +35,7 @@
     "trajectory": "Relative motion on the sky",
     "source": "Background star",
     "lens": "Lens star",
+    "einsteinRadius": "Einstein radius",
     "impact": "Minimum separation",
     "timeScale": "Einstein crossing time",
     "time": "Event time",
@@ -55,6 +56,7 @@
       "lens": "Foreground galaxy position",
       "lensHelp": "Use the arrow keys to move the galaxy. Hold Shift for smaller steps.",
       "keyboardTitle": "Move the galaxy",
+      "arcseconds": "{{value}} arcseconds",
       "details": "{{pattern}}. Foreground galaxy relative to the background galaxy: x {{x}}, y {{y}} arcseconds. Separation {{offset}} arcseconds. Einstein radius {{radius}} arcseconds.",
       "responses": {
         "presetSelected": "Alignment set to {{preset}}: {{pattern}}.",
@@ -76,6 +78,8 @@
       "time": "Event time in days",
       "responses": {
         "impactChanged": "Peak brightness {{peak}} times unlensed brightness.",
+        "eventLengthened": "Event lasts longer. Peak brightness unchanged at {{peak}} times unlensed brightness.",
+        "eventShortened": "Event is shorter. Peak brightness unchanged at {{peak}} times unlensed brightness.",
         "timeChanged": "Day {{day}}, brightness {{current}} times unlensed brightness."
       }
     }

@@ -1,8 +1,8 @@
 /** Telescope view, alignment presets, and controls for the foreground galaxy. */
 import { DerivedProperty } from "scenerystack/axon";
-import { Range, toFixed } from "scenerystack/dot";
+import { Bounds2, Range, toFixed } from "scenerystack/dot";
 import { StringUtils } from "scenerystack/phetcommon";
-import { HBox, Node, RichText, VBox } from "scenerystack/scenery";
+import { AlignBox, HBox, Node, RichText, VBox } from "scenerystack/scenery";
 import { ResetAllButton } from "scenerystack/scenery-phet";
 import { ScreenView, type ScreenViewOptions } from "scenerystack/sim";
 import { Checkbox, RectangularPushButton } from "scenerystack/sun";
@@ -14,7 +14,16 @@ import {
 } from "../../common/GravitationalLensingButtonOptions.js";
 import { GRAVITATIONAL_LENSING_CHECKBOX_OPTIONS } from "../../common/GravitationalLensingControlOptions.js";
 import { GravitationalLensingPanel } from "../../common/GravitationalLensingPanel.js";
-import { label, legend, readout, sidebarOptions, sliderControl } from "../../common/LensingViewElements.js";
+import {
+  EINSTEIN_RADIUS_LINE,
+  label,
+  legend,
+  lineLegend,
+  readout,
+  sidebarOptions,
+  sliderControl,
+  UNLENSED_SOURCE_LINE,
+} from "../../common/LensingViewElements.js";
 import Colors from "../../GravitationalLensingColors.js";
 import { GALAXY, LAYOUT, SCREEN_VIEW_MARGIN } from "../../GravitationalLensingConstants.js";
 import { StringManager } from "../../i18n/StringManager.js";
@@ -60,17 +69,30 @@ export class GalaxyLensingScreenView extends ScreenView {
       }),
     );
     this.addChild(
-      label(strings.dragHintStringProperty, {
-        font: "13px sans-serif",
-        fill: Colors.mutedTextColorProperty,
-        right: sky.right - 14,
-        top: LAYOUT.workTop + 14,
-        maxWidth: 240,
-      }),
+      // The box keeps the hint against the right edge when a new language changes its width.
+      new AlignBox(
+        label(strings.dragHintStringProperty, {
+          font: "13px sans-serif",
+          fill: Colors.mutedTextColorProperty,
+          maxWidth: 240,
+        }),
+        {
+          alignBounds: new Bounds2(sky.left, LAYOUT.workTop + 14, sky.right - 14, sky.bottom),
+          xAlign: "right",
+          yAlign: "top",
+          pickable: false,
+        },
+      ),
     );
 
-    const sourceKey = legend(strings.legendSourceStringProperty, Colors.imageColorProperty);
-    sourceKey.visibleProperty = model.showGuidesProperty;
+    const guideKeys = new HBox({
+      spacing: 18,
+      visibleProperty: model.showGuidesProperty,
+      children: [
+        lineLegend(strings.legendSourceStringProperty, UNLENSED_SOURCE_LINE),
+        lineLegend(strings.strengthStringProperty, EINSTEIN_RADIUS_LINE),
+      ],
+    });
     this.addChild(
       new HBox({
         left,
@@ -79,8 +101,9 @@ export class GalaxyLensingScreenView extends ScreenView {
         children: [
           legend(strings.legendLensStringProperty, Colors.lensColorProperty),
           legend(strings.legendImageStringProperty, Colors.imageColorProperty),
-          sourceKey,
+          guideKeys,
         ],
+        maxWidth: LAYOUT.workWidth,
       }),
     );
 
@@ -129,6 +152,7 @@ export class GalaxyLensingScreenView extends ScreenView {
       strings.angularValueStringProperty,
       246,
       {
+        accessibleValuePatternProperty: a11y.arcsecondsStringProperty,
         pdomCreateContextResponseAlert: () =>
           StringUtils.fillIn(a11y.responses.einsteinRadiusChangedStringProperty.value, {
             radius: toFixed(model.einsteinRadiusProperty.value, 2),
@@ -178,7 +202,10 @@ export class GalaxyLensingScreenView extends ScreenView {
 
     const reset = new ResetAllButton({
       ...FLAT_RESET_ALL_BUTTON_OPTIONS,
-      listener: () => model.reset(),
+      listener: () => {
+        this.interruptSubtreeInput();
+        model.reset();
+      },
       right: this.layoutBounds.maxX - SCREEN_VIEW_MARGIN,
       bottom: this.layoutBounds.maxY - SCREEN_VIEW_MARGIN,
     });
