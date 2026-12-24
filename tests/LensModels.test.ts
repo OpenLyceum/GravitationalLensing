@@ -1,5 +1,6 @@
+import { Vector2 } from "scenerystack/dot";
 import { describe, expect, it } from "vitest";
-import { GALAXY, MICRO } from "../src/GravitationalLensingConstants.js";
+import { GALAXY, LAYOUT, MICRO } from "../src/GravitationalLensingConstants.js";
 import { centerImagePattern, sourcePlaneScale } from "../src/galaxy/model/GalaxyLens.js";
 import { GalaxyLensingModel } from "../src/galaxy/model/GalaxyLensingModel.js";
 import { MicrolensingModel } from "../src/microlensing/model/MicrolensingModel.js";
@@ -22,9 +23,24 @@ describe("spherical galaxy lens", () => {
       expect(centerImagePattern(model.lensPositionProperty.value.magnitude, radius)).toBe("one");
       model.selectPreset("double");
       expect(centerImagePattern(model.lensPositionProperty.value.magnitude, radius)).toBe("two");
+      model.selectPreset("arcs");
+      expect(centerImagePattern(model.lensPositionProperty.value.magnitude, radius)).toBe("two");
       model.selectPreset("ring");
       expect(centerImagePattern(model.lensPositionProperty.value.magnitude, radius)).toBe("ring");
     }
+    model.dispose();
+  });
+
+  it("snaps a nearly aligned lens onto the source center but keeps one fine keyboard step away", () => {
+    const model = new GalaxyLensingModel();
+    model.lensPositionProperty.value = new Vector2(0.011, -0.011);
+    model.snapToAlignment();
+    expect(centerImagePattern(model.lensPositionProperty.value.magnitude, 1.15)).toBe("ring");
+
+    const fineKeyboardStep = (2 * GALAXY.fieldHalfWidth * 2) / LAYOUT.workWidth;
+    model.lensPositionProperty.value = new Vector2(fineKeyboardStep, 0);
+    model.snapToAlignment();
+    expect(model.lensPositionProperty.value.x).toBe(fineKeyboardStep);
     model.dispose();
   });
 
